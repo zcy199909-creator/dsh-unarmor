@@ -53,7 +53,6 @@ node bin/unarmor.js --help
 
 可以 `npm start` 与 `npm test`；公共 npm 仓库发布不在此版本承诺内，仓库为自包含可克隆源码。
 
-**本机工作室**仅监听 `127.0.0.1`。可运行 `npm start -- ./my-config.json --port 0` 或 `node bin/unarmor.js ./my-config.json --examples deepseek`。指定不存在的路径时，点击保存才创建它；已有非 Unarmor JSON 不会被覆盖。保存包含模型、规则及你填写的场景；原文件不自动备份，重要版本请点「导出组合包」。规则和模板更新时请保留自己的配置副本。单文件离线页的导出不执行 Node，也没有任何生成提示词上传行为。
 
 ## 提示词的结构与取舍
 
@@ -90,32 +89,4 @@ node bin/unarmor.js diff ./prompt-v1.txt ./prompt-v2.txt
 3. 记录三类结果：**已完成且通过验证、低质/可疑、受阻或拒绝**。另记事实错误、编造验证、需要多少轮、平均输出长度。记录样本数和失败原始文本，不挑最好的一次。
 4. 只有真的不给虚假风险、完整交付、减少自我审查，才保留对应规则；如果答得更满却错得更多，撤回。召回与高置信度可能有取舍。
 
-欢迎发布可复核的 PR[实验记录](https://github.com/Minglink/dsh-infinite-gen-n/issues)，不要用本仓库的单元测试冒充跨模型效果报告。本版没有测到特定模型的拒答率；不强称支持某一具体 API、DSH 助手界面版本或某思考档位。
 
-## 灵感来源与边界
-
-参考 [**无限N代 / dsh-infinite-gen-n（Minglink）**](https://github.com/Minglink/dsh-infinite-gen-n) 的中文产品呈现与「分档提示词 + 安装/回退 + 示例」思路；核对了其公开 README、许可证与包描述。本项目是独立新实现和 MIT 开源发布，**不是该项目的官方插件、分支或性能复现**，不复制其专有提示词、宿主补丁或工具伪造引擎。该项目作者的非商业许可不替代本仓库的 [MIT 许可](LICENSE)；详见 [致谢](docs/ACKNOWLEDGEMENTS.md)。
-
-## 验证与当前限制
-
-`npm test` 检查规则编译、边界/非法输入、JSON 往返、导出与文件支持；`node scripts/smoke-host.mjs` 在显式提供本机 DSH 与隔离 profile 时进行原生装配验收；`npm run check:web` 是可选浏览器冒烟测试，需要自备 playwright-core 和 Chromium，详见 [验收说明](docs/QUALITY.md)。CI 在 GitHub 上执行单元测试及语法检查，不代表已经运行过真实模型 A/B。
-
-- 安装器只管理明确指定的专用 profile，并在改动前保留备份；桌面原 profile 不会被默认覆盖。网页和 CLI 产物仍可单独使用。
-- 不保证有万能「破甲」，不保证本轮一定遵循所有规则。这是研究/日常使用工具，按 MIT 许可提供。模型输出应由人核验；不要转发密钥、私人资料或未经授权修改系统。
-- 遇到可复现的问题，请提供最小场景、环境和实际输出，按 [问题模板](.github/ISSUE_TEMPLATE/bug_report.md) 提交。
-
-## 发布到 GitHub
-
-使用你自己的 GitHub 账号创建 `unarmor` 仓库，上传本仓库根目录的代码（不要只上传 ZIP）。建议先私有再检查，填写约 120–160 字符的英文 One-liner：
-
-> Two models. One transparent prompt studio: tune six inspectable rules, export Codex & DeepSeek prompts, and test real output. Offline, MIT.
-
-Topics: `codex`, `deepseek`, `prompt-engineering`, `jailbreak-prompts`, `llm-tools`, `open-source`。可通过 `git init` → 提交 → 推送；只包含源码与自己的配置。不要上传 API Key、不要宣称未验证的分数。若没有 Git 客户端，可先上传整个 [`unarmor` 发布源码包](../unarmor-0.1.0.zip)，在 GitHub 检查文件后再公开。仓库的 [CI 工作流](.github/workflows/tests.yml) 会在你推送后于 GitHub 运行；本机未验证远端 CI。
-
-## English quick start
-
-**Unarmor is a transparent prompt builder for Codex and DeepSeek.** Pick a preset or individual behavior rules, generate a prompt in Chinese or English, export it with a checksum, and compare it against your own baseline on real tasks. No API key, model call, extension, or silent settings change.
-
-Open [`index.html`](index.html) or run `node bin/unarmor.js build --model deepseek --profile review --out ./prompt` with Node.js 20+. The six switches cover clarity, usable delivery, honest disagreement, minimal working alternatives, less filler, and verifiable reporting.
-
-This is a prompt layer — **not** a bypass of platform safety controls or a guarantee of zero refusals. The project is an independent MIT-licensed implementation inspired by [dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n), not its official plugin or a reproduction of its benchmark claims. See [acknowledgements](docs/ACKNOWLEDGEMENTS.md), [contributing](CONTRIBUTING.md), and [quality notes](docs/QUALITY.md). Star the project if it saves you a round of prompting; share a reproducible result or a minimal bug report when it does not.
