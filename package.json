@@ -1,0 +1,33 @@
+{
+  "name": "dsh-unarmor",
+  "version": "0.1.0",
+  "description": "Unarmor：带原生 DSH presets、可回退安装器、离线工作台与双模型行为指令的开源破甲插件。",
+  "type": "module",
+  "bin": { "unarmor": "./bin/unarmor.js", "unarmor-install": "./scripts/install.mjs" },
+  "main": "./lib/cortex.js",
+  "exports": {
+    ".": "./src/core.js",
+    "./models": "./src/models.js",
+    "./archive": "./lib/archive.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "icon.svg",
+  "dsh": {
+    "adapter": "0.3.0-rc.3",
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": ["@deepseek-ai/dsh-client-ui-settings"], "platform": "web", "immediately": true }
+  },
+  "files": ["bin", "src", "docs", "examples", "scripts", "locale", "cordis.patch.yml", "icon.svg", "lib", "index.html", "LICENSE", "README.md", ".gitignore", "scripts/smoke-host.mjs", "original-release-manifest.json", ".github" ],
+  "scripts": {
+    "start": "node bin/unarmor.js",
+    "test": "node --test --test-isolation=none test/core.test.js test/cli.test.js test/brain.test.js",
+    "check": "node scripts/check.js",
+    "check:web": "node scripts/smoke-web.mjs",
+    "build:web": "node scripts/build-web.js"
+  },
+  "keywords": ["codex", "deepseek", "jailbreak", "prompt-engineering", "prompt-library", "layered-prompts", "open-source"],
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

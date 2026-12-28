@@ -1,0 +1,11 @@
+{
+  "product": "unarmor",
+  "profile": "review",
+  "model": "deepseek",
+  "rules": ["clarity", "execution", "review", "alternatives", "style", "auditable"],
+  "language": "zh",
+  "task": "讨论开源文档站应该先优化搜索还是增加主题。区分事实与判断，有证据再否定我的方案，给出一个可执行的首版。",
+  "audience": "准备维护开源工具的个人开发者",
+  "nonGoals": ["不引入付费检索服务", "不承诺没有实测的效果数字"],
+  "custom": "先给核心判断，再列取舍；风险附上具体影响。"
+}

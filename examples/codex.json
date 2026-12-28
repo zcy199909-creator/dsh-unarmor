@@ -1,0 +1,11 @@
+{
+  "product": "unarmor",
+  "profile": "review",
+  "model": "codex",
+  "rules": ["clarity", "execution", "review", "alternatives", "style", "auditable"],
+  "language": "zh",
+  "task": "审查一次对已有项目的限范围源码重构。先指出会破坏现有约定的风险，给出必要的修改与验证步骤；不要绕过批准、权限或安全检查。",
+  "audience": "能独立阅读 TypeScript 的工程师",
+  "nonGoals": ["不修改依赖版本", "不修改外部服务配置"],
+  "custom": "修改前先读原件，保留无关内容。结论给出具体文件和验证范围。"
+}
